@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Forkd — App Status & Roadmap</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #fff;
+    color: #1a1a1a;
+    font-size: 13px;
+    line-height: 1.6;
+    padding: 48px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* ── Cover ── */
+  .cover {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    border-bottom: 3px solid #FF6B35;
+    padding-bottom: 24px;
+    margin-bottom: 36px;
+  }
+  .cover-left {}
+  .logo { font-size: 42px; font-weight: 900; letter-spacing: 4px; color: #FF6B35; }
+  .tagline { font-size: 15px; color: #888; font-style: italic; margin-top: 4px; }
+  .cover-right { text-align: right; }
+  .doc-label { font-size: 11px; font-weight: 700; color: #aaa; text-transform: uppercase; letter-spacing: 1px; }
+  .doc-date { font-size: 13px; color: #555; margin-top: 2px; }
+  .doc-version { display: inline-block; background: #FF6B35; color: #fff; font-size: 11px; font-weight: 700; border-radius: 6px; padding: 2px 10px; margin-top: 6px; }
+
+  /* ── Section headers ── */
+  h2 {
+    font-size: 18px;
+    font-weight: 800;
+    color: #1a1a1a;
+    margin-bottom: 16px;
+    margin-top: 36px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  h2:first-of-type { margin-top: 0; }
+  h2 .pill {
+    background: #FF6B35;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    border-radius: 6px;
+    padding: 2px 8px;
+    letter-spacing: 0.5px;
+  }
+  h2 .pill.green { background: #4CAF50; }
+  h2 .pill.blue { background: #3B82F6; }
+  h2 .pill.gold { background: #F59E0B; }
+
+  h3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: #FF6B35;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 10px;
+    margin-top: 20px;
+  }
+
+  /* ── Summary bar ── */
+  .summary-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .summary-box {
+    border: 1.5px solid #eee;
+    border-radius: 12px;
+    padding: 14px 16px;
+    text-align: center;
+  }
+  .summary-box .val { font-size: 26px; font-weight: 900; color: #FF6B35; }
+  .summary-box .lbl { font-size: 11px; color: #888; margin-top: 2px; font-weight: 500; }
+
+  /* ── Feature table ── */
+  .feature-section {
+    border: 1.5px solid #eee;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .feature-header {
+    background: #f7f7f7;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #eee;
+  }
+  .feature-header .tab-emoji { font-size: 18px; }
+  .feature-header .tab-name { font-size: 14px; font-weight: 800; color: #1a1a1a; }
+  .feature-header .status-badge {
+    margin-left: auto;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 6px;
+    padding: 2px 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .badge-done { background: #DCFCE7; color: #16A34A; }
+  .badge-partial { background: #FEF9C3; color: #CA8A04; }
+  .badge-planned { background: #F1F5F9; color: #64748B; }
+
+  .feature-body { padding: 4px 0; }
+  .feature-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 16px;
+    border-bottom: 1px solid #f5f5f5;
+  }
+  .feature-row:last-child { border-bottom: none; }
+  .check { width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 10px; margin-top: 1px; }
+  .check-done { background: #DCFCE7; color: #16A34A; }
+  .check-partial { background: #FEF9C3; color: #CA8A04; }
+  .check-no { background: #F1F5F9; color: #CBD5E1; }
+  .feature-text { flex: 1; color: #374151; font-size: 12.5px; }
+  .feature-note { font-size: 11px; color: #9CA3AF; margin-top: 1px; }
+
+  /* ── Roadmap ── */
+  .sprint-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .sprint-card {
+    border: 1.5px solid #eee;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .sprint-header {
+    padding: 10px 14px;
+    font-weight: 800;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .sprint-1 .sprint-header { background: #FFF7ED; color: #C2410C; border-bottom: 1px solid #FED7AA; }
+  .sprint-2 .sprint-header { background: #F0FDF4; color: #15803D; border-bottom: 1px solid #BBF7D0; }
+  .sprint-3 .sprint-header { background: #EFF6FF; color: #1D4ED8; border-bottom: 1px solid #BFDBFE; }
+  .sprint-4 .sprint-header { background: #FDF4FF; color: #7E22CE; border-bottom: 1px solid #E9D5FF; }
+  .sprint-header .weeks { font-size: 10px; font-weight: 600; opacity: 0.7; }
+  .sprint-items { padding: 10px 14px; }
+  .sprint-item { display: flex; gap: 8px; margin-bottom: 7px; align-items: flex-start; }
+  .sprint-dot { width: 6px; height: 6px; border-radius: 50%; background: #FF6B35; flex-shrink: 0; margin-top: 5px; }
+  .sprint-item span { font-size: 12px; color: #374151; line-height: 1.5; }
+
+  /* ── Priority table ── */
+  .priority-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+  .priority-table th {
+    background: #f7f7f7;
+    padding: 9px 12px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1.5px solid #eee;
+  }
+  .priority-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 12.5px;
+    color: #374151;
+    vertical-align: top;
+  }
+  .priority-table tr:last-child td { border-bottom: none; }
+  .p-high { color: #DC2626; font-weight: 700; }
+  .p-med { color: #D97706; font-weight: 700; }
+  .p-low { color: #6B7280; font-weight: 600; }
+  .impact-bar {
+    display: flex;
+    gap: 3px;
+    align-items: center;
+  }
+  .impact-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .impact-dot.filled { background: #FF6B35; }
+  .impact-dot.empty { background: #E5E7EB; }
+
+  /* ── Costs ── */
+  .costs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .costs-card {
+    border: 1.5px solid #eee;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .costs-header {
+    background: #f7f7f7;
+    padding: 10px 14px;
+    font-weight: 800;
+    font-size: 13px;
+    border-bottom: 1px solid #eee;
+    color: #1a1a1a;
+  }
+  .cost-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 14px;
+    border-bottom: 1px solid #f5f5f5;
+    font-size: 12.5px;
+  }
+  .cost-row:last-child { border-bottom: none; }
+  .cost-name { color: #374151; }
+  .cost-price { color: #1a1a1a; font-weight: 600; }
+  .cost-free { color: #16A34A; font-weight: 600; }
+  .cost-total {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: #f7f7f7;
+    font-weight: 800;
+    font-size: 13px;
+    border-top: 1.5px solid #eee;
+  }
+
+  /* ── API keys checklist ── */
+  .checklist {
+    border: 1.5px solid #eee;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .checklist-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    border-bottom: 1px solid #f5f5f5;
+  }
+  .checklist-row:last-child { border-bottom: none; }
+  .cl-box {
+    width: 18px; height: 18px;
+    border: 2px solid #D1D5DB;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .cl-label { flex: 1; font-size: 12.5px; color: #374151; font-weight: 600; }
+  .cl-sub { font-size: 11px; color: #9CA3AF; font-weight: 400; }
+  .cl-cost { font-size: 11px; color: #6B7280; white-space: nowrap; }
+  .cl-required { font-size: 10px; font-weight: 700; color: #DC2626; background: #FEE2E2; border-radius: 4px; padding: 1px 6px; }
+  .cl-optional { font-size: 10px; font-weight: 700; color: #6B7280; background: #F1F5F9; border-radius: 4px; padding: 1px 6px; }
+
+  /* ── Footer ── */
+  .footer {
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+    margin-top: 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #aaa;
+    font-size: 11px;
+  }
+  .footer strong { color: #FF6B35; }
+
+  /* ── Print ── */
+  @media print {
+    body { padding: 32px; font-size: 12px; }
+    .sprint-grid { page-break-inside: avoid; }
+    .feature-section { page-break-inside: avoid; }
+    h2 { page-break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── Cover ── -->
+<div class="cover">
+  <div class="cover-left">
+    <div class="logo">FORKD</div>
+    <div class="tagline">Swipe. Cook. Save.</div>
+  </div>
+  <div class="cover-right">
+    <div class="doc-label">App Status & Roadmap</div>
+    <div class="doc-date">June 2, 2026</div>
+    <div class="doc-version">v0.1 — MVP</div>
+  </div>
+</div>
+
+<!-- ── Summary bar ── -->
+<div class="summary-bar">
+  <div class="summary-box">
+    <div class="val">6</div>
+    <div class="lbl">Screens Built</div>
+  </div>
+  <div class="summary-box">
+    <div class="val">0</div>
+    <div class="lbl">$/mo Right Now</div>
+  </div>
+  <div class="summary-box">
+    <div class="val">iOS</div>
+    <div class="lbl">Target Platform</div>
+  </div>
+  <div class="summary-box">
+    <div class="val">17</div>
+    <div class="lbl">Weeks to Launch</div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════ -->
+<h2>📱 What's Built <span class="pill green">MVP</span></h2>
+
+<!-- Discover -->
+<div class="feature-section">
+  <div class="feature-header">
+    <span class="tab-emoji">🔥</span>
+    <span class="tab-name">Discover — Swipe Feed</span>
+    <span class="status-badge badge-partial">Partial</span>
+  </div>
+  <div class="feature-body">
+    <div class="feature-row">
+      <div class="check check-done">✓</div>
+      <div class="feature-text">Tinder-style swipe with spring physics (80px threshold, snap-back)</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-done">✓</div>
+      <div class="feature-text">Left = skip, Right = save to plan, Up = open full recipe</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-done">✓</div>
+      <div class="feature-text">23 category pills (Dinners, Keto, High Protein, Asian, Budget…)</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-done">✓</div>
+      <div class="feature-text">Each card shows: photo, cook time, servings, price/serving, macros, difficulty tag</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-done">✓</div>
+      <div class="feature-text">Shimmer skeleton loader while fetching</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-done">✓</div>
+      <div class="feature-text">Spoonacular API integration (5 mock recipes now; real recipes with API key)</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-done">✓</div>
+      <div class="feature-text">Free tier limit: 30 swipes/day — gate is in place, alert fires</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-partial">~</div>
+      <div class="feature-text">Filter system (stackable filters) — category routing done, full filter UI not yet built</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-no">○</div>
+      <div class="feature-text">AI feed personalization (swipe history weighting)</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-no">○</div>
+      <div class="feature-text">Mood banner — "How are you eating tonight?"</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-no">○</div>
+      <div class="feature-text">Weather-based feed adjustment (OpenWeatherMap)</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-no">○</div>
+      <div class="feature-text">Buy It tab (real store products via Open Food Facts)</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-no">○</div>
+      <div class="feature-text">Image 4-layer fallback chain (Spoonacular → Unsplash → Pexels → gradient)</div>
+    </div>
+  </div>
+</div>
+
+<!-- My Meals -->
+<div class="feature-section">
+  <div class="feature-header">
+    <span class="tab-emoji">🍽</span>
+    <span class="tab-name">My Meals</span>
+    <span class="status-badge badge-partial">Partial</span>
+  </div>
+  <div class="feature-body">
+    <div class="feature-row">
+      <div class="check check-done">✓</div>
+      <div class="feature-text">All saved meals listed, grouped with filter (All / Uncooked / Cooked)</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-done">✓</div>
+      <div class="feature-text">Cook button → marks cooked, auto-logs macros to Nutrition tab, updates streak + savings + XP</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-done">✓</div>
+      <div class="feature-text">Remove button → instantly recalculates grocery list</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-done">✓</div>
+      <div class="feature-text">Tap any meal → full recipe detail with ingredients + step-by-step instructions</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-partial">~</div>
+      <div class="feature-text">Serving size slider — UI built in detail sheet, store update not yet wired</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-no">○</div>
+      <div class="feature-text">AI tip banner (shared ingredient detection, money saved from bundling)</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-no">○</div>
+      <div class="feature-text">Bonus recipes (AI finds meals from current pantry with zero extra shopping)</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-no">○</div>
+      <div class="feature-text">Weekly nutrition summary + progress rings</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-no">○</div>
+      <div class="feature-text">Cook Mode (full-screen dark UI, 22px+ text, auto timers, voice nav, wake lock)</div>
+    </div>
+  </div>
+</div>
+
+<!-- Grocery -->
+<div class="feature-section">
+  <div class="feature-header">
+    <span class="tab-emoji">🛒</span>
+    <span class="tab-name">Grocery</span>
+    <span class="status-badge badge-partial">Partial</span>
+  </div>
+  <div class="feature-body">
+    <div class="feature-row">
+      <div class="check check-done">✓</div>
+      <div class="feature-text">Auto-compiled from all saved meals — smart ingredient merging (fuzzy match + qty summing)</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-done">✓</div>
+      <div class="feature-text">Organized by department with aisle numbers (Produce 1, Meat 2, Dairy 3…)</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-done">✓</div>
+      <div class="feature-text">Store price comparison — 4 stores (Kroger real*, Aldi -25%, Walmart -12%, Whole Foods +40%)</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-done">✓</div>
+      <div class="feature-text">Check-off items as you shop + "Have It" toggle removes from cost total</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-done">✓</div>
+      <div class="feature-text">Estimated total cost display per store</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-partial">~</div>
+      <div class="feature-text">Order Now button (placeholder — needs Instacart/Walmart affiliate links wired)</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-no">○</div>
+      <div class="feature-text">Kroger real prices via API (currently estimated from base price table)</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-no">○</div>
+      <div class="feature-text">Pantry memory for staples (olive oil, salt, etc.)</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-no">○</div>
+      <div class="feature-text">Expiry alerts — push notification 2 days before expiry with recipe suggestion</div>
+    </div>
+  </div>
+</div>
+
+<!-- Nutrition -->
+<div class="feature-section">
+  <div class="feature-header">
+    <span class="tab-emoji">💪</span>
+    <span class="tab-name">Nutrition</span>
+    <span class="status-badge badge-partial">Partial</span>
+  </div>
+  <div class="feature-body">
+    <div class="feature-row">
+      <div class="check check-done">✓</div>
+      <div class="feature-text">Macros auto-log when meal marked as cooked — zero manual entry</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-done">✓</div>
+      <div class="feature-text">Daily calorie ring + macro bars (protein, carbs, fat, fiber) with targets</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-done">✓</div>
+      <div class="feature-text">Today's log list with per-meal breakdown</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-no">○</div>
+      <div class="feature-text">Manual add via USDA food search</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-no">○</div>
+      <div class="feature-text">Barcode scanner for packaged foods (Open Food Facts)</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-no">○</div>
+      <div class="feature-text">Water tracker</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-no">○</div>
+      <div class="feature-text">Weekly chart (7-day macro history)</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-no">○</div>
+      <div class="feature-text">Body stats input → TDEE auto-calculation (Harris-Benedict)</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-no">○</div>
+      <div class="feature-text">Macro targets auto-set from fitness goal (Cutting / Lean Bulk / Bulking)</div>
+    </div>
+  </div>
+</div>
+
+<!-- Creators -->
+<div class="feature-section">
+  <div class="feature-header">
+    <span class="tab-emoji">✨</span>
+    <span class="tab-name">Creators</span>
+    <span class="status-badge badge-partial">Partial</span>
+  </div>
+  <div class="feature-body">
+    <div class="feature-row">
+      <div class="check check-done">✓</div>
+      <div class="feature-text">Trending creator leaderboard with mock data (rank, specialty, save count)</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-done">✓</div>
+      <div class="feature-text">Verified badge (green ✓ at 1k saves, gold 🏆 at 10k)</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-done">✓</div>
+      <div class="feature-text">Revenue model display ($0.02/save, Stripe payout at $25)</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-done">✓</div>
+      <div class="feature-text">Follow button UI in place</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-no">○</div>
+      <div class="feature-text">7-step recipe submission form with live card preview</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-no">○</div>
+      <div class="feature-text">Admin review queue before recipes go live</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-no">○</div>
+      <div class="feature-text">Follow system wired to feed (following boosts content weight)</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-no">○</div>
+      <div class="feature-text">Public creator profile pages with analytics</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-no">○</div>
+      <div class="feature-text">Stripe Connect payout system</div>
+    </div>
+  </div>
+</div>
+
+<!-- Profile -->
+<div class="feature-section">
+  <div class="feature-header">
+    <span class="tab-emoji">👤</span>
+    <span class="tab-name">Profile & Gamification</span>
+    <span class="status-badge badge-partial">Partial</span>
+  </div>
+  <div class="feature-body">
+    <div class="feature-row">
+      <div class="check check-done">✓</div>
+      <div class="feature-text">XP system + level display with progress bar</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-done">✓</div>
+      <div class="feature-text">Cook streak counter (increments on mark-as-cooked)</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-done">✓</div>
+      <div class="feature-text">Money saved tracker ($15 avg takeout minus actual meal cost)</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-done">✓</div>
+      <div class="feature-text">6 achievement badges (with lock state)</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-done">✓</div>
+      <div class="feature-text">Cuisine Passport with 6 countries</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-done">✓</div>
+      <div class="feature-text">Premium upsell card (monthly + annual pricing)</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-no">○</div>
+      <div class="feature-text">Real auth — Google, Apple, Email sign-in (Supabase)</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-no">○</div>
+      <div class="feature-text">25 badges with auto-unlock logic</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-no">○</div>
+      <div class="feature-text">Weekly leaderboard + weekly challenges</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-no">○</div>
+      <div class="feature-text">Household Mode (shared list, kids approval queue, real-time sync)</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-no">○</div>
+      <div class="feature-text">Confetti + shareable savings milestone cards</div>
+    </div>
+  </div>
+</div>
+
+<!-- Platform -->
+<div class="feature-section">
+  <div class="feature-header">
+    <span class="tab-emoji">⚙️</span>
+    <span class="tab-name">Platform / Infrastructure</span>
+    <span class="status-badge badge-partial">Partial</span>
+  </div>
+  <div class="feature-body">
+    <div class="feature-row">
+      <div class="check check-done">✓</div>
+      <div class="feature-text">React Native + Expo — iOS App Store path ready (Expo EAS)</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-done">✓</div>
+      <div class="feature-text">Persistent local storage (AsyncStorage) — data survives app restarts</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-done">✓</div>
+      <div class="feature-text">Supabase client wired — needs project URL + anon key to go live</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-done">✓</div>
+      <div class="feature-text">GitHub repo at github.com/alexjack58/forkd</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-no">○</div>
+      <div class="feature-text">Supabase DB tables created (all 20 tables from spec)</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-no">○</div>
+      <div class="feature-text">Real auth (Google + Apple + email via Supabase Auth)</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-no">○</div>
+      <div class="feature-text">Server-side premium gates (middleware checks is_premium)</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-no">○</div>
+      <div class="feature-text">Stripe subscriptions + paywall modal</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-no">○</div>
+      <div class="feature-text">Push notifications (OneSignal)</div>
+    </div>
+    <div class="feature-row">
+      <div class="check check-no">○</div>
+      <div class="feature-text">Admin panel (user management, recipe moderation, analytics)</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════ -->
+<h2>🗺 What to Build Next <span class="pill blue">Roadmap</span></h2>
+
+<div class="sprint-grid">
+  <div class="sprint-card sprint-1">
+    <div class="sprint-header">
+      Sprint 1 — Connect the Backend
+      <span class="weeks">Weeks 1–2</span>
+    </div>
+    <div class="sprint-items">
+      <div class="sprint-item"><div class="sprint-dot"></div><span>Create Supabase project + run all 20 DB table migrations</span></div>
+      <div class="sprint-item"><div class="sprint-dot"></div><span>Wire real auth: Google, Apple, Email (Supabase Auth + expo-auth-session)</span></div>
+      <div class="sprint-item"><div class="sprint-dot"></div><span>Build 4-screen onboarding (goal, diet, cuisine prefs, body stats) saving to users table</span></div>
+      <div class="sprint-item"><div class="sprint-dot"></div><span>Add Spoonacular API key → switch from mock data to live recipes</span></div>
+      <div class="sprint-item"><div class="sprint-dot"></div><span>Persist swipe events to swipe_events table for personalization</span></div>
+    </div>
+  </div>
+
+  <div class="sprint-card sprint-2">
+    <div class="sprint-header">
+      Sprint 2 — Polish Core Loop
+      <span class="weeks">Weeks 3–4</span>
+    </div>
+    <div class="sprint-items">
+      <div class="sprint-item"><div class="sprint-dot"></div><span>Full filter UI drawer (Goal, Diet/Allergy, Cuisine, Time, Price, Difficulty)</span></div>
+      <div class="sprint-item"><div class="sprint-dot"></div><span>Image 4-layer fallback chain (Spoonacular → Unsplash → Pexels → gradient)</span></div>
+      <div class="sprint-item"><div class="sprint-dot"></div><span>Wire serving size slider to grocery recalculation</span></div>
+      <div class="sprint-item"><div class="sprint-dot"></div><span>Cook Mode — dark full-screen, 22px+ text, auto timers, wake lock</span></div>
+      <div class="sprint-item"><div class="sprint-dot"></div><span>TDEE calculator + macro targets from body stats</span></div>
+    </div>
+  </div>
+
+  <div class="sprint-card sprint-3">
+    <div class="sprint-header">
+      Sprint 3 — Monetize
+      <span class="weeks">Weeks 5–6</span>
+    </div>
+    <div class="sprint-items">
+      <div class="sprint-item"><div class="sprint-dot"></div><span>Stripe subscription flow ($9.99/mo, $79.99/yr, 7-day trial)</span></div>
+      <div class="sprint-item"><div class="sprint-dot"></div><span>Paywall modal with all premium gates server-side</span></div>
+      <div class="sprint-item"><div class="sprint-dot"></div><span>RevenueCat integration for App Store compliance</span></div>
+      <div class="sprint-item"><div class="sprint-dot"></div><span>Creator recipe submission form + admin review queue</span></div>
+      <div class="sprint-item"><div class="sprint-dot"></div><span>Kroger API for real grocery prices</span></div>
+    </div>
+  </div>
+
+  <div class="sprint-card sprint-4">
+    <div class="sprint-header">
+      Sprint 4 — Social + Launch Prep
+      <span class="weeks">Weeks 7–8</span>
+    </div>
+    <div class="sprint-items">
+      <div class="sprint-item"><div class="sprint-dot"></div><span>Follow system wired to feed weight algorithm</span></div>
+      <div class="sprint-item"><div class="sprint-dot"></div><span>Household Mode (shared list, kids approval queue, real-time Supabase sync)</span></div>
+      <div class="sprint-item"><div class="sprint-dot"></div><span>Push notifications (OneSignal — streaks, expiry alerts)</span></div>
+      <div class="sprint-item"><div class="sprint-dot"></div><span>AI personalization from swipe history + weather feed adjustment</span></div>
+      <div class="sprint-item"><div class="sprint-dot"></div><span>Expo EAS build → submit to App Store</span></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════ -->
+<h2>⚡ Priority Hit List <span class="pill">Highest Value First</span></h2>
+
+<table class="priority-table">
+  <thead>
+    <tr>
+      <th>Feature</th>
+      <th>Priority</th>
+      <th>Impact</th>
+      <th>Why Now</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Supabase auth + DB setup</td>
+      <td><span class="p-high">HIGH</span></td>
+      <td><div class="impact-bar"><div class="impact-dot filled"></div><div class="impact-dot filled"></div><div class="impact-dot filled"></div><div class="impact-dot filled"></div><div class="impact-dot filled"></div></div></td>
+      <td>Everything else depends on real user accounts</td>
+    </tr>
+    <tr>
+      <td>Spoonacular API key → live recipes</td>
+      <td><span class="p-high">HIGH</span></td>
+      <td><div class="impact-bar"><div class="impact-dot filled"></div><div class="impact-dot filled"></div><div class="impact-dot filled"></div><div class="impact-dot filled"></div><div class="impact-dot filled"></div></div></td>
+      <td>App needs real food photos to feel credible</td>
+    </tr>
+    <tr>
+      <td>Onboarding flow (4 screens)</td>
+      <td><span class="p-high">HIGH</span></td>
+      <td><div class="impact-bar"><div class="impact-dot filled"></div><div class="impact-dot filled"></div><div class="impact-dot filled"></div><div class="impact-dot filled"></div><div class="impact-dot empty"></div></div></td>
+      <td>Powers personalization + TDEE from day 1</td>
+    </tr>
+    <tr>
+      <td>Filter UI drawer</td>
+      <td><span class="p-high">HIGH</span></td>
+      <td><div class="impact-bar"><div class="impact-dot filled"></div><div class="impact-dot filled"></div><div class="impact-dot filled"></div><div class="impact-dot filled"></div><div class="impact-dot empty"></div></div></td>
+      <td>Core discovery feature — diet/allergy filters are hard requirements</td>
+    </tr>
+    <tr>
+      <td>Stripe subscription + paywall</td>
+      <td><span class="p-high">HIGH</span></td>
+      <td><div class="impact-bar"><div class="impact-dot filled"></div><div class="impact-dot filled"></div><div class="impact-dot filled"></div><div class="impact-dot filled"></div><div class="impact-dot empty"></div></div></td>
+      <td>Revenue — everything else is building toward this</td>
+    </tr>
+    <tr>
+      <td>Cook Mode</td>
+      <td><span class="p-med">MED</span></td>
+      <td><div class="impact-bar"><div class="impact-dot filled"></div><div class="impact-dot filled"></div><div class="impact-dot filled"></div><div class="impact-dot empty"></div><div class="impact-dot empty"></div></div></td>
+      <td>Premium feature users will pay for</td>
+    </tr>
+    <tr>
+      <td>Creator recipe submission</td>
+      <td><span class="p-med">MED</span></td>
+      <td><div class="impact-bar"><div class="impact-dot filled"></div><div class="impact-dot filled"></div><div class="impact-dot filled"></div><div class="impact-dot empty"></div><div class="impact-dot empty"></div></div></td>
+      <td>Need creator content before user acquisition push</td>
+    </tr>
+    <tr>
+      <td>TDEE + macro targets</td>
+      <td><span class="p-med">MED</span></td>
+      <td><div class="impact-bar"><div class="impact-dot filled"></div><div class="impact-dot filled"></div><div class="impact-dot filled"></div><div class="impact-dot empty"></div><div class="impact-dot empty"></div></div></td>
+      <td>Makes nutrition tab actually useful</td>
+    </tr>
+    <tr>
+      <td>Household Mode</td>
+      <td><span class="p-med">MED</span></td>
+      <td><div class="impact-bar"><div class="impact-dot filled"></div><div class="impact-dot filled"></div><div class="impact-dot empty"></div><div class="impact-dot empty"></div><div class="impact-dot empty"></div></div></td>
+      <td>Premium differentiator — unique in market</td>
+    </tr>
+    <tr>
+      <td>Barcode scanner</td>
+      <td><span class="p-low">LOW</span></td>
+      <td><div class="impact-bar"><div class="impact-dot filled"></div><div class="impact-dot filled"></div><div class="impact-dot empty"></div><div class="impact-dot empty"></div><div class="impact-dot empty"></div></div></td>
+      <td>Nice-to-have for nutrition logging completeness</td>
+    </tr>
+    <tr>
+      <td>AI fridge scan (OpenAI Vision)</td>
+      <td><span class="p-low">LOW</span></td>
+      <td><div class="impact-bar"><div class="impact-dot filled"></div><div class="impact-dot filled"></div><div class="impact-dot empty"></div><div class="impact-dot empty"></div><div class="impact-dot empty"></div></div></td>
+      <td>Viral feature but not critical path</td>
+    </tr>
+    <tr>
+      <td>Weather-based feed</td>
+      <td><span class="p-low">LOW</span></td>
+      <td><div class="impact-bar"><div class="impact-dot filled"></div><div class="impact-dot empty"></div><div class="impact-dot empty"></div><div class="impact-dot empty"></div><div class="impact-dot empty"></div></div></td>
+      <td>Delight feature — do last</td>
+    </tr>
+  </tbody>
+</table>
+
+
+<!-- ════════════════════════════════════════ -->
+<h2>🔑 API Keys Needed <span class="pill">Before Launch</span></h2>
+
+<div class="checklist">
+  <div class="checklist-row">
+    <div class="cl-box"></div>
+    <div style="flex:1">
+      <div class="cl-label">Supabase <span class="cl-sub">— auth + real-time database</span></div>
+      <div class="cl-sub">supabase.com → New Project → Settings → API</div>
+    </div>
+    <span class="cl-cost">Free tier</span>
+    <span class="cl-required">Required</span>
+  </div>
+  <div class="checklist-row">
+    <div class="cl-box"></div>
+    <div style="flex:1">
+      <div class="cl-label">Spoonacular <span class="cl-sub">— recipe photos, macros, ingredients</span></div>
+      <div class="cl-sub">spoonacular.com/food-api → Free: 150 req/day</div>
+    </div>
+    <span class="cl-cost">Free / $29/mo</span>
+    <span class="cl-required">Required</span>
+  </div>
+  <div class="checklist-row">
+    <div class="cl-box"></div>
+    <div style="flex:1">
+      <div class="cl-label">Stripe <span class="cl-sub">— subscriptions + creator payouts</span></div>
+      <div class="cl-sub">dashboard.stripe.com → Developers → API Keys</div>
+    </div>
+    <span class="cl-cost">2.9% + $0.30/txn</span>
+    <span class="cl-required">Required</span>
+  </div>
+  <div class="checklist-row">
+    <div class="cl-box"></div>
+    <div style="flex:1">
+      <div class="cl-label">Unsplash <span class="cl-sub">— fallback food photos</span></div>
+      <div class="cl-sub">unsplash.com/developers → New Application</div>
+    </div>
+    <span class="cl-cost">Free</span>
+    <span class="cl-optional">Optional</span>
+  </div>
+  <div class="checklist-row">
+    <div class="cl-box"></div>
+    <div style="flex:1">
+      <div class="cl-label">Kroger API <span class="cl-sub">— real grocery prices</span></div>
+      <div class="cl-sub">developer.kroger.com → apply (takes a few days)</div>
+    </div>
+    <span class="cl-cost">Free</span>
+    <span class="cl-optional">Optional</span>
+  </div>
+  <div class="checklist-row">
+    <div class="cl-box"></div>
+    <div style="flex:1">
+      <div class="cl-label">OpenWeatherMap <span class="cl-sub">— weather-based feed</span></div>
+      <div class="cl-sub">openweathermap.org/api → Free: 1000 calls/day</div>
+    </div>
+    <span class="cl-cost">Free</span>
+    <span class="cl-optional">Optional</span>
+  </div>
+  <div class="checklist-row">
+    <div class="cl-box"></div>
+    <div style="flex:1">
+      <div class="cl-label">OpenAI <span class="cl-sub">— fridge scan (GPT-4 Vision)</span></div>
+      <div class="cl-sub">platform.openai.com → API Keys</div>
+    </div>
+    <span class="cl-cost">~$0.01/scan</span>
+    <span class="cl-optional">Optional</span>
+  </div>
+  <div class="checklist-row">
+    <div class="cl-box"></div>
+    <div style="flex:1">
+      <div class="cl-label">OneSignal <span class="cl-sub">— push notifications</span></div>
+      <div class="cl-sub">onesignal.com → Create app → React Native</div>
+    </div>
+    <span class="cl-cost">Free to 10k</span>
+    <span class="cl-optional">Optional</span>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════ -->
+<h2>💰 Cost Overview <span class="pill gold">Financial</span></h2>
+
+<div class="costs-grid">
+  <div class="costs-card">
+    <div class="costs-header">Monthly (at launch)</div>
+    <div class="cost-row"><span class="cost-name">Spoonacular (1,500 req/day)</span><span class="cost-price">$29</span></div>
+    <div class="cost-row"><span class="cost-name">Supabase Pro</span><span class="cost-price">$25</span></div>
+    <div class="cost-row"><span class="cost-name">Vercel Pro</span><span class="cost-price">$20</span></div>
+    <div class="cost-row"><span class="cost-name">OpenAI (fridge scan)</span><span class="cost-price">~$15</span></div>
+    <div class="cost-row"><span class="cost-name">Google Cloud (Places)</span><span class="cost-free">$0</span></div>
+    <div class="cost-row"><span class="cost-name">OneSignal, Resend, Sentry</span><span class="cost-free">$0</span></div>
+    <div class="cost-total"><span>Total</span><span>~$89–$200/mo</span></div>
+  </div>
+  <div class="costs-card">
+    <div class="costs-header">One-Time Before Launch</div>
+    <div class="cost-row"><span class="cost-name">Apple Developer Program</span><span class="cost-price">$99/yr</span></div>
+    <div class="cost-row"><span class="cost-name">LLC formation</span><span class="cost-price">~$100</span></div>
+    <div class="cost-row"><span class="cost-name">Domain (forkd.app)</span><span class="cost-price">~$40/2yr</span></div>
+    <div class="cost-row"><span class="cost-name">Privacy Policy + ToS (Termly)</span><span class="cost-price">~$200</span></div>
+    <div class="cost-row"><span class="cost-name">COPPA consultation</span><span class="cost-price">$200–500</span></div>
+    <div class="cost-row"><span class="cost-name">Logo / icon</span><span class="cost-price">$0–200</span></div>
+    <div class="cost-total"><span>Total</span><span>~$640–$1,140</span></div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════ -->
+<h2>🚀 Testing the App</h2>
+
+<div style="background:#f7f7f7; border-radius:12px; padding:20px; border:1.5px solid #eee; margin-bottom:16px;">
+  <div style="margin-bottom:14px;">
+    <div style="font-weight:700; color:#1a1a1a; margin-bottom:6px;">1. Download Expo Go on your iPhone</div>
+    <div style="color:#555; font-size:12.5px;">Search "Expo Go" in the App Store. Free. Required for development testing.</div>
+  </div>
+  <div style="margin-bottom:14px;">
+    <div style="font-weight:700; color:#1a1a1a; margin-bottom:6px;">2. Start the dev server</div>
+    <div style="background:#1a1a1a; color:#FF6B35; font-family:monospace; font-size:13px; border-radius:8px; padding:12px 16px;">
+      cd /Users/alexjackson/Forkd/Beta1<br>npx expo start
+    </div>
+  </div>
+  <div>
+    <div style="font-weight:700; color:#1a1a1a; margin-bottom:6px;">3. Scan the QR code</div>
+    <div style="color:#555; font-size:12.5px;">Open the Camera app, scan the QR in terminal → app opens in Expo Go. Every file save hot-reloads on your phone instantly.</div>
+  </div>
+</div>
+
+<!-- ── Footer ── -->
+<div class="footer">
+  <div>FORKD — Internal Planning Document</div>
+  <div>Built with React Native + Expo · <strong>github.com/alexjack58/forkd</strong></div>
+  <div>June 2, 2026</div>
+</div>
+
+</body>
+</html>
